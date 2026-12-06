@@ -1,0 +1,22 @@
+{
+  "node_id": "2385a780e5f2e8bb463252543a7b0965c7712aa0fa2ff190373433a441d9a2c8",
+  "kind": "resource",
+  "cloud": "aws",
+  "account": "111111111111",
+  "region": "eu-west-1",
+  "tf_type": "aws_s3_bucket",
+  "inventory_type": "AWS::S3::Bucket",
+  "native_id": "acme-prod-logs",
+  "arn_or_path": "arn:aws:s3:::acme-prod-logs",
+  "name": "acme-prod-logs",
+  "address": "aws_s3_bucket.logs",
+  "root": "net/prod",
+  "managed_status": "managed",
+  "environment": "prod",
+  "tags": {
+    "environment": "prod",
+    "owner": "platform"
+  },
+  "confidence": "observed",
+  "source_id": "state-prod"
+}

@@ -1,0 +1,9 @@
+{
+  "edge_id": "c8f5d5bb75457925d04d9b156ca6fad426d44e007d7cbd4b4e2a153b4b39793f",
+  "from_id": "274325b517f5adf48f491d7e63066ec8b7b9245e6225dc1abdbc9ae9b24c88ba",
+  "to_id": "c2a274df94ee0136a3649281000111e6f2500d4047a0f2219cc6589fbac7c1bc",
+  "kind": "contained_in",
+  "confidence": "observed",
+  "basis": "resource_path",
+  "source_id": "inventory-aws"
+}

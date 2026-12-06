@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/arkwarden-io/arkwarden-schema/main/graph/edge-v1.schema.json",
+  "title": "arkwarden-graph edge, v1",
+  "description": "One row of edges.parquet, in its JSON Lines form: a typed link between two nodes. The edge reads from refers to, or depends on, to. So what breaks if X changes follows edges backwards from X.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["edge_id", "from_id", "to_id", "kind", "confidence", "basis", "source_id"],
+  "properties": {
+    "edge_id": {
+      "description": "The hex SHA-256 of the kind, from_id and to_id.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "from_id": {
+      "description": "The node_id the edge starts at.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "to_id": {
+      "description": "The node_id the edge points to.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "kind": {
+      "description": "The edge kind. v0 writes depends_on, contained_in, defined_in and reads_state_of, format minor 2 adds can_assume (a principal to a role its trust policy names), and format minor 3 adds can_read and can_write (a principal to a resource an iam-lens result says it can read or write); later minor versions may add kinds, so readers accept an unknown one.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "confidence": {
+      "description": "How the edge was learned: observed in a source, computed from read data, or inferred.",
+      "enum": ["observed", "computed", "inferred"]
+    },
+    "basis": {
+      "description": "A short code for why the edge exists, for example state_dependency, state_dependency_group, module_containment, remote_state, catalogue_child or resource_path, and for can_assume trust_policy, trust_policy_cross_account, trust_policy_account, trust_policy_condition, trust_policy_deny or trust_policy_wildcard, and for can_read and can_write iam_lens, iam_lens_condition, iam_lens_public, iam_lens_public_condition, iam_lens_cross_account, iam_lens_unknown_account, iam_lens_account or iam_lens_partial, and for the Google Cloud grants of a snapshot (can_read, can_write and can_assume) gcp_iam_binding, gcp_iam_binding_inherited, gcp_iam_token, gcp_iam_token_inherited, gcp_iam_act_as, gcp_iam_act_as_inherited, gcp_iam_condition, gcp_iam_public, gcp_iam_group or gcp_iam_deny, and for the Azure role assignments of a snapshot azure_rbac_assignment, azure_rbac_inherited, azure_rbac_assign_identity, azure_rbac_assign_identity_inherited, azure_rbac_condition, azure_rbac_group, azure_rbac_deny or azure_rbac_wildcard. A dependency between resources of many instances each is one state_dependency_group edge. Open to additions in a minor version.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "source_id": {
+      "description": "The source the edge came from (a source_id in sources.parquet).",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

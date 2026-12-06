@@ -1,0 +1,72 @@
+{
+  "format": "arkwarden-graph/snapshot/v1",
+  "format_minor": 3,
+  "snapshot_id": "ea76ef62542f2c71df3fc82144d1c3b0c7de414115c126e439e0671bb8c9cc6c",
+  "parent_id": "",
+  "label": "baseline",
+  "created_at": "2026-11-25T10:15:00Z",
+  "tool": {
+    "name": "arkwarden-graph",
+    "version": "dev"
+  },
+  "status": "ok",
+  "tables": [
+    {
+      "name": "edges",
+      "file": "edges.parquet",
+      "sha256": "aaf25aa77dfc267414ed4de73f6f6f6b6b3069f61dbc90b3998666e883716b71",
+      "rows": 15,
+      "schema": "arkwarden-graph/edge/v1"
+    },
+    {
+      "name": "nodes",
+      "file": "nodes.parquet",
+      "sha256": "164658907e2dfde5df73327e015136996a191bcef5193c5a6233a51cde8cb37f",
+      "rows": 15,
+      "schema": "arkwarden-graph/node/v1"
+    },
+    {
+      "name": "sources",
+      "file": "sources.parquet",
+      "sha256": "638fa65902bd55db7baa51a324c781e7f69b490308a6c5267d34afd3b4ababad",
+      "rows": 3,
+      "schema": "arkwarden-graph/source/v1"
+    }
+  ],
+  "sources_summary": {
+    "count": 3,
+    "by_kind": {
+      "inventory": 1,
+      "state": 2
+    },
+    "oldest_collected_at": "2026-11-25T09:05:00Z",
+    "newest_collected_at": "2026-11-25T09:59:00Z"
+  },
+  "redaction": {
+    "hash_algorithm": "none",
+    "ids_hashed": false,
+    "addresses_dropped": false,
+    "tag_keys_dropped": [
+      "api_key",
+      "password"
+    ],
+    "all_tags_dropped": false
+  },
+  "coverage": {
+    "clouds": [
+      "aws"
+    ],
+    "accounts": [
+      "111111111111",
+      "222222222222"
+    ],
+    "types": [
+      "aws_instance",
+      "aws_s3_bucket",
+      "aws_subnet",
+      "aws_vpc"
+    ],
+    "failed_sources": []
+  },
+  "limits": "A fixture: not read from a real estate."
+}

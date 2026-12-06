@@ -1,0 +1,20 @@
+{
+  "query": "SELECT type, name FROM nodes WHERE managed_status = 'unmanaged'",
+  "query_hash": "sha256:abababababababababababababababababababababababababababababababab",
+  "snapshot_id": "ea76ef62542f2c71df3fc82144d1c3b0c7de414115c126e439e0671bb8c9cc6c",
+  "dialect": "arkwarden-graph/sql/v1",
+  "engine": "duckdb 2.0.1",
+  "caps": {
+    "max_rows": 1000,
+    "max_columns": 64,
+    "max_bytes": 4194304
+  },
+  "row_count": 1,
+  "truncated": false,
+  "ordered": false,
+  "result_hash": "sha256:abababababababababababababababababababababababababababababababab",
+  "limits": {
+    "oldest_source": "2026-11-25T09:12:00Z",
+    "failed_sources": 0
+  }
+}

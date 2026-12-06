@@ -1,0 +1,16 @@
+{
+  "node_id": "274325b517f5adf48f491d7e63066ec8b7b9245e6225dc1abdbc9ae9b24c88ba",
+  "kind": "resource",
+  "cloud": "aws",
+  "account": "111111111111",
+  "region": "eu-west-1",
+  "tf_type": "aws_s3_bucket",
+  "inventory_type": "AWS::S3::Bucket",
+  "native_id": "acme-legacy-uploads",
+  "arn_or_path": "arn:aws:s3:::acme-legacy-uploads",
+  "name": "acme-legacy-uploads",
+  "managed_status": "unmanaged",
+  "environment": "prod",
+  "confidence": "observed",
+  "source_id": "inventory-aws"
+}

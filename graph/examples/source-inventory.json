@@ -1,0 +1,11 @@
+{
+  "source_id": "inventory-aws",
+  "kind": "inventory",
+  "backend": "file",
+  "location": "inventory.json",
+  "document_sha256": "fd61a03af4f77d870fc21e05e7e80678095c92d808cfb3b5c279ee04c74aca13",
+  "collected_at": "2026-11-25T09:05:00Z",
+  "collector": "arkwarden-import",
+  "collector_version": "0.1.0",
+  "status": "ok"
+}
