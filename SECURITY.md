@@ -13,7 +13,6 @@ Report privately via GitHub's [private vulnerability reporting](https://github.c
 
 ## What to expect
 
-Acknowledgement within 3 working days, triage within 10 working days, and a coordinated disclosure
-timeline agreed with you. The full policy, including the safe-harbour terms for good-faith research,
-is in the organisation's [`SECURITY.md`](https://github.com/arkwarden-io/.github/blob/main/SECURITY.md),
-which governs this repository too.
+The organisation's [`SECURITY.md`](https://github.com/arkwarden-io/.github/blob/main/SECURITY.md)
+sets out how reports are handled: acknowledgement, assessment, fix and disclosure timelines. It
+governs this repository too.
