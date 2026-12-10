@@ -20,7 +20,7 @@ The vocabulary in brief:
 
 - **Kinds of node:** `resource`, `module_call`, `state_root`, `account`, and `external` (something referenced but not read).
 - **Whether Terraform manages it:** `managed`, `other_iac`, `unmanaged`, `unknown`, or `missing` (a state holds it, and an inventory that listed its place in full does not).
-- **Kinds of edge:** `depends_on`, `contained_in`, `defined_in`, `reads_state_of`, `can_assume`, `can_read` and `can_write`. The set is open: a reader accepts a kind it does not know.
+- **Kinds of edge:** `depends_on`, `contained_in`, `defined_in`, `reads_state_of`, `can_assume`, `can_read` and `can_write`.
 - **Confidence of a node or an edge:** `observed`, `computed` or `inferred`.
 
 The row schemas describe the columns of the Parquet tables and also their JSON Lines form, so a tool without a Parquet reader can validate rows. Two columns differ between the forms: an empty string is left out of the JSON, and the tags, a map in JSON, are a list of key and value pairs sorted by key in Parquet. [`graph/examples/`](graph/examples/) has one valid document of each.
@@ -29,7 +29,7 @@ No schema has a place for an attribute value or a secret: a node or edge with a 
 
 ## Versioning
 
-The major version is in the schema's name and in the manifest's `format`. Within a major, changes only add members, columns and kinds, so a reader accepts one it does not know and rejects a higher major. Each schema's `$id` is the address it is published at on `main`.
+The major version is in the schema's name and in the manifest's `format`. The v1 schemas are closed: a member or an enum value they do not name is refused (an edge's `kind` and `basis` are checked for form only). Within a major, a change only adds members, columns and kinds, and it ships in a new minor schema file; every consumer updates to it before any producer emits what it adds. A reader validates a document against the schema of the version it declares and rejects a higher major. Each schema's `$id` is the address it is published at on `main`.
 
 ## Use
 
