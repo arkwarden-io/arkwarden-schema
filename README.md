@@ -29,7 +29,9 @@ No schema has a place for an attribute value or a secret: a node or edge with a 
 
 ## Versioning
 
-The major version is in the schema's name and in the manifest's `format`. The v1 schemas are closed: a member or an enum value they do not name is refused (an edge's `kind` and `basis` are checked for form only). Within a major, a change only adds members, columns and kinds, and it ships in a new minor schema file; every consumer updates to it before any producer emits what it adds. A reader validates a document against the schema of the version it declares and rejects a higher major. Each schema's `$id` is its name and the address it is published at on `main`, which moves; to depend on a fixed copy, pin a release tag, such as `v0.1.0`, in the raw URL or in `go get`.
+The major version is in the schema's name and in the manifest's `format`. The v1 schemas are closed: a member or an enum value they do not name is refused (an edge's `kind` and `basis` are checked for form only). Within a major, a change only adds members, columns and kinds, and it ships in a new minor schema file; every consumer updates to it before any producer emits what it adds. A reader validates a document against the schema of the version it declares and rejects a higher major. Each schema's `$id` is its name and the address it is published at on `main`, which moves; to depend on a fixed copy, pin a release tag, such as `v0.1.1`, in the raw URL or in `go get`.
+
+One change went in before this rule held: `redaction.key_fingerprint` was added to `snapshot-v1` in place, after `v0.1.0`. Nothing read that schema yet, so it ships in `v0.1.1` instead of a new minor file. Pin `v0.1.1` or later; `v0.1.0` refuses a snapshot that carries the fingerprint. From `v0.1.1` on, the rule above holds without exception.
 
 ## Use
 
