@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arkwarden-io/.github/main/brand/logo-white.svg">
+  <img alt="ArkWarden" src="https://raw.githubusercontent.com/arkwarden-io/.github/main/brand/logo-black.svg" width="240">
+</picture>
+
 # ArkWarden Schema
 
 The open vocabulary of the ArkWarden tools: JSON Schemas (draft 2020-12) that name the kinds of thing in a cloud estate and its Terraform, and how they relate. They are Apache-2.0, so any tool, open or not, can validate the documents or generate types from them.
