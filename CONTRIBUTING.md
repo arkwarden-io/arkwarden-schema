@@ -5,7 +5,7 @@ By participating in this project you agree to abide by the [Code of Conduct](COD
 ## Contributor License Agreement (required)
 
 All contributions are accepted under the [Contributor License Agreement](CLA.md). Signing is
-automated by the **CLA Assistant** workflow: on your first pull request, comment
+automated by the **CLA** workflow: on your first pull request, comment
 
 > I have read the CLA Document and I hereby sign the CLA
 
